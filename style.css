@@ -1,0 +1,122 @@
+@font-face {
+  font-family: "Gluten";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("assets/fonts/gluten-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("assets/fonts/nunito-latin.woff2") format("woff2");
+}
+
+:root {
+  --pink: #ff9ec4;
+  --rose: #ff5c9d;
+  --berry: #c71f66;
+  --plum: #56102f;
+  --blush: #ffd3e4;
+  --petal: #fff6fa;
+  --butter: #ffd45c;
+  --leaf: #2f7d55;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html { background: var(--pink); }
+
+body {
+  font: 1.125rem/1.6 "Nunito", sans-serif;
+  color: var(--plum);
+  caret-color: var(--berry);
+  padding: clamp(2rem, 6vw, 4rem) 1.25rem 4rem;
+  overflow-wrap: anywhere;
+}
+
+::selection { background: var(--plum); color: var(--petal); }
+
+main {
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+  max-width: 34rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+h1, h2, .sign { font-family: "Gluten", cursive; font-weight: 700; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 10vw, 3.75rem); }
+h2 { font-size: 1.9rem; }
+
+.bouquet { width: min(100%, 26rem); height: auto; overflow: visible; }
+.stems path { fill: none; stroke: var(--leaf); stroke-width: 7; stroke-linecap: round; }
+.leaves { fill: var(--leaf); }
+.rose { fill: var(--rose); }
+.berry { fill: var(--berry); }
+.blush { fill: var(--petal); }
+.crease { fill: none; stroke: var(--plum); stroke-width: 2.5; stroke-linecap: round; opacity: .3; }
+.petals { fill: var(--petal); }
+.eye { fill: var(--butter); }
+.ribbon { fill: var(--berry); }
+.ribbon circle { fill: var(--plum); }
+
+.note {
+  width: 100%;
+  padding: 2.25rem 1.75rem;
+  background: var(--petal);
+  border-radius: 1.5rem;
+  box-shadow: 0 1rem 2.5rem -1rem rgb(86 16 47 / .35);
+  text-align: left;
+  display: grid;
+  gap: 1rem;
+}
+.sign { font-size: 1.5rem; justify-self: end; color: var(--berry); }
+
+.note h2 { font-size: 1.4rem; margin-top: .75rem; }
+
+.want, .reels { display: grid; gap: 1rem; justify-items: center; width: 100%; }
+/* Phone: one video per row. Wider screens: a two-column grid. */
+.reels { gap: 2rem; }
+figure { display: grid; gap: .75rem; width: min(100%, 22rem); }
+video { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 1.25rem; background: var(--blush); cursor: pointer; }
+.sound { display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; min-height: 4rem; font-size: 1.35rem; }
+.sound svg { width: 2rem; height: 2rem; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sound .on, .sound .off { fill: none; }
+.sound[aria-pressed="false"] .on, .sound[aria-pressed="true"] .off { display: none; }
+@media (min-width: 40rem) {
+  .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  figure { width: 100%; }
+  .reels figure:last-child { grid-column: 1 / -1; width: calc(50% - .625rem); }
+}
+.poem { font: 400 clamp(.95rem, 4.2vw, 1.25rem)/1.9 "Gluten", cursive; margin-top: 1.5rem; }
+.ask { display: grid; gap: .75rem; justify-items: center; margin-top: 1.5rem; }
+.plan { font-weight: 700; font-size: 1.3rem; }
+
+.choices { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: .875rem; width: 100%; height: 16rem; margin-top: .75rem; }
+button {
+  font: 700 1.15rem "Gluten", cursive;
+  min-width: 10.5rem;
+  padding: .85rem 1.5rem;
+  color: var(--plum);
+  background: var(--petal);
+  border: 3px solid var(--plum);
+  border-radius: 99px;
+  cursor: pointer;
+  transition: background-color .2s, color .2s, transform .2s cubic-bezier(.16, 1, .3, 1);
+}
+button:hover { background: var(--blush); transform: translateY(-2px); }
+button:active { transform: translateY(0); }
+button[aria-pressed="true"] { background: var(--plum); color: var(--petal); }
+button:focus-visible { outline: 3px solid var(--petal); outline-offset: 4px; }
+
+.reply { min-height: 3.5rem; font-weight: 700; max-width: 28rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .stems path { stroke-dasharray: 1; animation: grow .9s cubic-bezier(.16, 1, .3, 1) both; }
+  .bloom { animation: bloom .8s var(--d) cubic-bezier(.16, 1, .3, 1) both; }
+  .leaves, .ribbon { animation: fade .8s .5s ease-out both; }
+}
+@keyframes grow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes bloom { from { transform: scale(0) rotate(-25deg); } to { transform: none; } }
+@keyframes fade { from { opacity: 0; } }
