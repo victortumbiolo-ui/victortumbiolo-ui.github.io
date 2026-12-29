@@ -87,7 +87,6 @@ video { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; bor
 @media (min-width: 40rem) {
   .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
   figure { width: 100%; }
-  .reels figure:last-child { grid-column: 1 / -1; width: calc(50% - .625rem); }
 }
 .poem { font: 400 clamp(.95rem, 4.2vw, 1.25rem)/1.9 "Gluten", cursive; margin-top: 1.5rem; }
 .ask { display: grid; gap: .75rem; justify-items: center; margin-top: 1.5rem; }
